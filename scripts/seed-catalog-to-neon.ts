@@ -135,7 +135,8 @@ async function seedProducts() {
     existingProducts.map((product) => [product.sku.trim().toUpperCase(), product.id]),
   );
 
-  for (const product of PRODUCTS) {
+  // Demo products are for explicitly requested development fixtures only.
+  for (const product of process.argv.includes("--include-demo-products") ? PRODUCTS : []) {
     const productId = existingBySku.get(product.sku.trim().toUpperCase()) ?? product.id;
 
     await prisma.$executeRaw`

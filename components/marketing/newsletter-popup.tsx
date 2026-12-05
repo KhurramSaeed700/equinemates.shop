@@ -126,6 +126,11 @@ export function NewsletterPopup() {
     <div
       aria-labelledby="newsletter-popup-title"
       className="newsletter-popup-overlay"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          closePopup();
+        }
+      }}
       role="dialog"
     >
       <div className="newsletter-popup-panel">

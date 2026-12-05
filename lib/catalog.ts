@@ -935,12 +935,14 @@ export const PRODUCTS: Product[] = createProductsFromLeaves(LEAF_CATEGORIES);
 validateCatalog(CATEGORIES, PRODUCTS);
 
 export interface NavMenuColumn {
+  productCount?: number;
   heading: string;
   href?: string;
-  items: Array<{ label: string; href: string }>;
+  items: Array<{ label: string; href: string; productCount?: number }>;
 }
 
 export interface NavMenu {
+  productCount?: number;
   label: string;
   href: string;
   columns: NavMenuColumn[];

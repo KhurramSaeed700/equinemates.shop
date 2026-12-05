@@ -4,6 +4,7 @@ import { auth } from "@clerk/nextjs/server";
 import { IBM_Plex_Sans, Sora } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
+import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { NewsletterPopup } from "@/components/marketing/newsletter-popup";
@@ -184,18 +185,13 @@ export default async function RootLayout({
           publishableKey={clerkPublishableKey}
         >
           <AppProviders>
-            <div className="site-shell">
-              <SiteHeader
-                clerkEnabled={clerkEnabled}
-                initialSignedIn={initialSignedIn}
-                shopMenus={shopMenus}
-              />
-              <main className="site-main">
-                {children}
-              </main>
-              <SiteFooter />
-              <NewsletterPopup />
-            </div>
+            <StorefrontShell
+              header={<SiteHeader clerkEnabled={clerkEnabled} initialSignedIn={initialSignedIn} shopMenus={shopMenus} />}
+              footer={<SiteFooter />}
+              popup={<NewsletterPopup />}
+            >
+              {children}
+            </StorefrontShell>
           </AppProviders>
         </ClerkProvider>
         <Analytics />

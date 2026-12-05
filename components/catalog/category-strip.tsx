@@ -94,7 +94,7 @@ export function CategoryStrip({
         ref={scrollerRef}
       >
         {items.map((item) => (
-          <Link className="category-strip-link" href={item.href} key={item.href}>
+          <Link className="category-strip-link" data-empty-category={item.count === 0 || undefined} title={item.count === 0 ? "Products are coming soon" : undefined} href={item.href} key={item.href}>
             <span>{item.label}</span>
             <span className="category-strip-link-meta">
               {typeof item.count === "number" ? (

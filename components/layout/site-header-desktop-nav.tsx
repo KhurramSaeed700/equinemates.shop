@@ -54,6 +54,8 @@ export function SiteHeaderDesktopNav({
                     ? "nav-link nav-link-active mega-trigger mega-trigger-link"
                     : "nav-link mega-trigger mega-trigger-link"
                 }
+                data-empty-category={menu.productCount === 0 || undefined}
+                title={menu.productCount === 0 ? "Products are coming soon" : undefined}
                 href={menu.href}
                 onMouseEnter={() => {
                   if (
@@ -138,6 +140,8 @@ export function SiteHeaderDesktopNav({
             >
               <Link
                 className="mega-shop-all"
+                data-empty-category={menu.productCount === 0 || undefined}
+                title={menu.productCount === 0 ? "Products are coming soon" : undefined}
                 href={menu.href}
                 onClick={() => setOpenMenu(null)}
               >
@@ -152,6 +156,8 @@ export function SiteHeaderDesktopNav({
                   {column.href ? (
                     <Link
                       className="mega-heading mega-heading-link"
+                      data-empty-category={column.productCount === 0 || undefined}
+                      title={column.productCount === 0 ? "Products are coming soon" : undefined}
                       href={column.href}
                       onClick={() => setOpenMenu(null)}
                     >
@@ -163,6 +169,8 @@ export function SiteHeaderDesktopNav({
                   <div className="mega-links">
                     {column.items.map((item) => (
                       <Link
+                        data-empty-category={item.productCount === 0 || undefined}
+                        title={item.productCount === 0 ? "Products are coming soon" : undefined}
                         href={item.href}
                         key={`${column.heading}-${item.label}`}
                         onClick={() => setOpenMenu(null)}

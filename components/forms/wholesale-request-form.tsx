@@ -53,14 +53,6 @@ export function WholesaleRequestForm() {
         Phone
         <input name="phone" required type="tel" />
       </label>
-      <label>
-        Business Registration ID
-        <input name="taxId" type="text" />
-      </label>
-      <label>
-        Monthly Volume Estimate
-        <input name="expectedMonthlyVolume" placeholder="e.g. 200 units" type="text" />
-      </label>
       <label className="full-width">
         Request Notes
         <textarea name="notes" rows={4} />

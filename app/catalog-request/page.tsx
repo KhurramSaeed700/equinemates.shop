@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PRODUCT_CATALOG_URL } from "@/lib/product-catalog";
 
 import { CatalogRequestForm } from "@/components/forms/catalog-request-form";
 
 export const metadata: Metadata = {
   title: "Catalog Request",
-  description: "Download or request printed Equinemates catalog.",
+  description: "View the Equinemates digital catalog or request a printed copy.",
 };
 
 export default function CatalogRequestPage() {
@@ -14,13 +15,13 @@ export default function CatalogRequestPage() {
       <section className="panel">
         <h2>Catalog Access</h2>
         <p>
-          Download the latest digital catalog instantly or request printed copies for
+          Browse the latest digital catalog online or request printed copies for
           showroom and procurement teams.
         </p>
         <div className="action-row section-spacing">
-          <Link className="btn-primary" href="/equinemates-catalog.pdf">
-            Download Catalog (PDF)
-          </Link>
+          <a className="btn-primary" href={PRODUCT_CATALOG_URL} target="_blank" rel="noopener noreferrer">
+            View Digital Catalog ↗
+          </a>
           <Link className="btn-secondary" href="/wholesale">
             Need bulk pricing?
           </Link>

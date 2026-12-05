@@ -13433,3 +13433,30 @@ html[data-theme="dark"] .product-gallery-lightbox-content {
   background: #f2f5f7;
 }
 
+
+/* Empty collections remain navigable and distinguishable in either theme. */
+html .site-nav [data-empty-category="true"],
+html .mobile-nav-drawer [data-empty-category="true"],
+html .category-strip [data-empty-category="true"] {
+  color: #b42318;
+}
+html[data-theme="dark"] .site-nav [data-empty-category="true"],
+html[data-theme="dark"] .mobile-nav-drawer [data-empty-category="true"],
+html[data-theme="dark"] .category-strip [data-empty-category="true"] {
+  color: #ff8a80;
+}
+html [data-empty-category="true"]:hover {
+  text-decoration: underline;
+}
+.category-coming-soon {
+  max-width: 760px;
+  margin: 3rem auto;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  text-align: center;
+}
+.category-coming-soon h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.category-coming-soon p { margin-block: 1.5rem; color: var(--ink-soft); }
+.category-coming-soon .btn { display: inline-flex; margin-top: 1rem; }

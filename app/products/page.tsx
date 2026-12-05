@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { CategoryComingSoon } from "@/components/catalog/category-coming-soon";
 
 import { CategoryStrip, type CategoryStripItem } from "@/components/catalog/category-strip";
 import {
@@ -215,6 +216,12 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     }),
     getCategoryTree(),
   ]);
+  // Search results do not determine whether a collection itself is empty.
+  const categoryProducts = params.q ? await filterProducts({ category, categoryPath }) : products;
+  const requestedPath = categoryNodes.length ? categoryNodes : category ? [category] : [];
+  if (requestedPath.length && findCategoryNode(categoryTree, requestedPath) && categoryProducts.length === 0) {
+    return <CategoryComingSoon path={requestedPath} />;
+  }
   const optionFilterItems = getVariantFilterOptions(products);
   const optionFilteredProducts = filterByVariantOption(products, params.option);
   const filteredProducts = filterByAvailability(
@@ -225,7 +232,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const subcategoryItems = getSubcategoryItems({
     category,
     categoryNodes,
-    products,
+    products: categoryProducts,
     tree: categoryTree,
   });
   const categoryStripLabel = categoryPath || category

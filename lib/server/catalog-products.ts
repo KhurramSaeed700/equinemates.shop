@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { isPlaceholderProduct } from "@/lib/catalog-availability";
 
 import { Prisma } from "@/lib/generated/prisma/client";
 
@@ -846,7 +847,7 @@ function withCombinedListingGroup(product: Product, products: Product[]): Produc
 }
 
 async function getCatalogProductsOrEmpty(): Promise<Product[]> {
-  const products = await getAllCatalogProductsOrEmpty();
+  const products = (await getAllCatalogProductsOrEmpty()).filter((product) => !isPlaceholderProduct(product));
 
   return products
     .filter((product) => !product.parentListingId)
@@ -1005,7 +1006,14 @@ export async function getFeaturedCategorySummary(): Promise<
 }
 
 export async function getNavbarMenus(): Promise<NavMenu[]> {
-  const categories = await getCategoryTree();
+  const [categories, products] = await Promise.all([getCategoryTree(), getCatalogProducts()]);
+  const countProducts = (href: string) => {
+    const params = new URL(href, "https://equinemates.com").searchParams;
+    const path = (params.get("path") ?? params.get("category") ?? "").split(" > ");
+    return products.filter((product) => path.every((segment, index) =>
+      product.categoryPath[index]?.toLowerCase() === segment.toLowerCase(),
+    )).length;
+  };
 
   return categories.map((top) => {
     const columns: NavMenu["columns"] = [];
@@ -1057,7 +1065,12 @@ export async function getNavbarMenus(): Promise<NavMenu[]> {
     return {
       label: top.name,
       href: `/products?category=${encodeURIComponent(top.name)}`,
-      columns,
+      productCount: countProducts(buildCategoryPathHref([top.name])),
+      columns: columns.map((column) => ({
+        ...column,
+        productCount: column.href ? countProducts(column.href) : undefined,
+        items: column.items.map((item) => ({ ...item, productCount: countProducts(item.href) })),
+      })),
     };
   });
 }

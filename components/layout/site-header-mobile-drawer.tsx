@@ -165,7 +165,7 @@ export function SiteHeaderMobileDrawer({
                 }
                 type="button"
               >
-                <span className="mobile-nav-link">
+                <span className="mobile-nav-link" data-empty-category={menu.productCount === 0 || undefined}>
                   {menu.label}
                 </span>
                 <span
@@ -178,6 +178,7 @@ export function SiteHeaderMobileDrawer({
               <div className="mobile-submenu">
                 <Link
                   className="mobile-submenu-heading mobile-submenu-shop-all"
+                  data-empty-category={menu.productCount === 0 || undefined}
                   href={menu.href}
                   onClick={() => {
                     setMobileNavOpen(false);
@@ -194,6 +195,7 @@ export function SiteHeaderMobileDrawer({
                     {column.href ? (
                       <Link
                         className="mobile-submenu-heading"
+                        data-empty-category={column.productCount === 0 || undefined}
                         href={column.href}
                         onClick={() => {
                           setMobileNavOpen(false);
@@ -211,6 +213,7 @@ export function SiteHeaderMobileDrawer({
                       {column.items.map((item) => (
                         <Link
                           className="mobile-submenu-link"
+                          data-empty-category={item.productCount === 0 || undefined}
                           href={item.href}
                           key={`mobile-${column.heading}-${item.label}`}
                           onClick={() => {
