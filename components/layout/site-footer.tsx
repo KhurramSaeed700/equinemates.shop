@@ -67,6 +67,9 @@ export async function SiteFooter() {
             <li>
               <Link href="/wholesale">Wholesale Inquiry</Link>
             </li>
+            <li>
+              <Link href="/b2b">B2B &amp; Bulk Orders</Link>
+            </li>
           </ul>
         </section>
 
