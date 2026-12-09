@@ -13499,10 +13499,11 @@ html [data-empty-category="true"]:hover {
 .account-shop-signin {
   display: grid;
   justify-items: center;
-  margin-block: 0 0.75rem;
+  margin-block: 0 1.5rem;
 }
 
-.account-shop-signin .btn-primary {
+.account-shop-signin .btn-primary,
+html[data-theme="dark"] .account-shop-signin .btn-primary {
   min-height: 44px;
   border: 1px solid #512ce7;
   border-radius: 999px;
@@ -13510,7 +13511,8 @@ html [data-empty-category="true"]:hover {
   color: #fff;
 }
 
-.account-shop-signin .btn-primary:hover {
+.account-shop-signin .btn-primary:hover,
+html[data-theme="dark"] .account-shop-signin .btn-primary:hover {
   background: #4321c5;
   color: #fff;
 }

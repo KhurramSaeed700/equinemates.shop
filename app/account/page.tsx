@@ -50,7 +50,14 @@ export default function AccountPage() {
           <div className="account-auth-form-column">
             <h1 className="visually-hidden">Sign in to Equinemates</h1>
             <div className="clerk-signin-frame">
-              <SignIn routing="hash" />
+              <SignIn
+                appearance={{
+                  elements: {
+                    lastAuthenticationStrategyBadge: { display: "none" },
+                  },
+                }}
+                routing="hash"
+              />
             </div>
           </div>
         </div>

@@ -159,7 +159,7 @@ export function SiteHeader({
               className="brand-mark-image brand-mark-image-compact brand-mark-image-compact-light-theme"
               height={44}
               priority
-              src="/small-logo-dark.jpg"
+              src="/small-logo-light.png"
               width={44}
             />
             <Image
