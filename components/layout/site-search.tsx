@@ -87,9 +87,9 @@ export function SiteSearch() {
                   <ProductMedia
                     alt={product.name}
                     className="search-suggestion-thumb"
-                    height={40}
+                    height={80}
                     src={getProductImageSrc(product.image)}
-                    width={40}
+                    width={80}
                   />
                   <span className="search-suggestion-text">
                     <span className="search-suggestion-name">{product.name}</span>

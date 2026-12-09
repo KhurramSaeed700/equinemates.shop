@@ -27,6 +27,8 @@ interface SiteHeaderMobileDrawerProps {
   openMenu: string | null;
   setOpenMenu: Dispatch<SetStateAction<string | null>>;
   mobileNavOpen: boolean;
+  onOpenCart: () => void;
+  onOpenWishlist: () => void;
   setMobileNavOpen: Dispatch<SetStateAction<boolean>>;
   mobileNavRef: RefObject<HTMLDivElement | null>;
 }
@@ -38,6 +40,8 @@ export function SiteHeaderMobileDrawer({
   openMenu,
   setOpenMenu,
   mobileNavOpen,
+  onOpenCart,
+  onOpenWishlist,
   setMobileNavOpen,
   mobileNavRef,
 }: SiteHeaderMobileDrawerProps) {
@@ -106,12 +110,14 @@ export function SiteHeaderMobileDrawer({
         </div>
         <div className="mobile-nav-list">
           <div className="mobile-nav-quick-actions">
-            <Link
+            <button
               className="mobile-nav-quick-action"
-              href="/wishlist"
+              aria-haspopup="dialog"
+              type="button"
               onClick={() => {
                 setMobileNavOpen(false);
                 setOpenMenu(null);
+                onOpenWishlist();
               }}
             >
               <span className="mobile-nav-quick-action-icon">
@@ -124,13 +130,15 @@ export function SiteHeaderMobileDrawer({
               >
                 {productSlugs.length}
               </span>
-            </Link>
-            <Link
+            </button>
+            <button
               className="mobile-nav-quick-action"
-              href="/cart"
+              aria-haspopup="dialog"
+              type="button"
               onClick={() => {
                 setMobileNavOpen(false);
                 setOpenMenu(null);
+                onOpenCart();
               }}
             >
               <span className="mobile-nav-quick-action-icon">
@@ -143,7 +151,7 @@ export function SiteHeaderMobileDrawer({
               >
                 {itemCount}
               </span>
-            </Link>
+            </button>
           </div>
           {shopMenus.map((menu) => (
             <div

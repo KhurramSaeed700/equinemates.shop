@@ -1,18 +1,19 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FiGlobe, FiMoon, FiSettings, FiSun } from "react-icons/fi";
 
 import { useCurrency } from "@/components/providers/currency-provider";
 import { useLanguage } from "@/components/providers/language-provider";
 import { useTheme } from "@/components/providers/theme-provider";
 
+const SETTINGS_PANEL_ID = "site-settings-panel";
+
 export function SiteSettings() {
   const [open, setOpen] = useState(false);
   const { currency, setCurrency, supportedCurrencies } = useCurrency();
   const { language, languages, setLanguage, t } = useLanguage();
   const { setTheme, theme } = useTheme();
-  const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,7 +43,7 @@ export function SiteSettings() {
   return (
     <div className="site-settings" ref={rootRef}>
       <button
-        aria-controls={panelId}
+        aria-controls={open ? SETTINGS_PANEL_ID : undefined}
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={t("settings")}
@@ -62,7 +63,7 @@ export function SiteSettings() {
         <div
           aria-label={t("settings")}
           className="site-settings-panel"
-          id={panelId}
+          id={SETTINGS_PANEL_ID}
           role="dialog"
         >
           <div className="site-settings-heading">

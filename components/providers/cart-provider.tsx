@@ -36,11 +36,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   // always start empty; we'll hydrate once we know the auth state
   const [items, setItems] = useState<CartItem[]>([]);
-  const lastActionRef = useRef<{
-    type: "add" | "update" | "remove";
-    productName: string;
-    quantity?: number;
-  } | null>(null);
+  const pendingActions = useRef<Array<{
+    type: "add" | "remove";
+    slug: string;
+  }>>([]);
+  const previousItems = useRef<CartItem[]>([]);
 
   // load items from the appropriate per-user key when the auth status changes
   useEffect(() => {
@@ -100,24 +100,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
   }, [items]);
 
-  // Toast effect: fire toast only when lastActionRef is set
   useEffect(() => {
-    if (lastActionRef.current) {
-      const action = lastActionRef.current;
-      if (action.type === "add") {
-        toast.success(
-          `${action.productName} added to cart`,
-          `Quantity: ${action.quantity}`,
-        );
-      } else if (action.type === "update") {
-        toast.success(
-          `${action.productName} quantity updated`,
-          `Now ${action.quantity} in cart`,
-        );
-      } else if (action.type === "remove") {
-        toast.info(`${action.productName} removed from cart`);
+    const before = previousItems.current;
+    previousItems.current = items;
+    const actions = pendingActions.current.splice(0);
+
+    for (const { type, slug } of actions) {
+      const previous = before.find((item) => item.productSlug === slug);
+      const current = items.find((item) => item.productSlug === slug);
+      if (type === "remove") {
+        if (previous && !current) toast.info(`${previous.name} removed from cart`);
+      } else if (current && current.quantity > (previous?.quantity ?? 0)) {
+        if (previous) {
+          toast.success(`${current.name} quantity updated`, `Now ${current.quantity} in cart`);
+        } else {
+          toast.success(`${current.name} added to cart`, `Quantity: ${current.quantity}`);
+        }
       }
-      lastActionRef.current = null;
     }
   }, [items, toast]);
 
@@ -128,27 +127,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      pendingActions.current.push({ type: "add", slug: product.slug });
       setItems((prevItems) => {
         const existing = prevItems.find(
           (item) => item.productSlug === product.slug,
         );
         if (existing) {
-          lastActionRef.current = {
-            type: "update",
-            productName: product.name,
-            quantity: existing.quantity + quantity,
-          };
           return prevItems.map((item) =>
             item.productSlug === product.slug
               ? { ...item, quantity: item.quantity + quantity }
               : item,
           );
         }
-        lastActionRef.current = {
-          type: "add",
-          productName: product.name,
-          quantity,
-        };
         return [
           ...prevItems,
           {
@@ -165,16 +155,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 
   const removeFromCart = useCallback((productSlug: string) => {
-    setItems((prevItems) => {
-      const item = prevItems.find((i) => i.productSlug === productSlug);
-      if (item) {
-        lastActionRef.current = {
-          type: "remove",
-          productName: item.name,
-        };
-      }
-      return prevItems.filter((item) => item.productSlug !== productSlug);
-    });
+    pendingActions.current.push({ type: "remove", slug: productSlug });
+    setItems((prevItems) =>
+      prevItems.filter((item) => item.productSlug !== productSlug),
+    );
   }, []);
   const setQuantity = useCallback((productSlug: string, quantity: number) => {
     setItems((prevItems) =>

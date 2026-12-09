@@ -14,7 +14,24 @@ export const metadata: Metadata = {
   description: "Sign in to manage your Equinemates account, orders, and saved items.",
 };
 
+function getShopifyAccountUrl() {
+  const value = process.env.SHOPIFY_CUSTOMER_ACCOUNT_URL;
+  if (!value) return null;
+
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && !url.username && !url.password) {
+      return url.href;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
 export default function AccountPage() {
+  const shopifyAccountUrl = getShopifyAccountUrl();
   const clerkEnabled = isClerkEnabledFromKey(
     process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
   );
@@ -38,34 +55,24 @@ export default function AccountPage() {
         <div className="account-auth-shell">
           <aside className="account-auth-story">
             <Image
-              alt="English riding bits and bridles arranged in a tack room"
+              alt="A rider fastening a saddle on a horse"
               className="account-auth-image"
               fill
               priority
               sizes="(max-width: 800px) 100vw, 560px"
-              src="/account/login-tack-background.jpg"
+              src="/account/horse-being-saddled.jpg"
             />
-            <div className="account-auth-story-content">
-              <p className="account-auth-kicker">Your Equinemates account</p>
-              <h1>Ready for your next ride.</h1>
-              <p className="account-auth-story-description">
-                Everything you need for horse, rider, and stable, together in
-                one place.
-              </p>
-              <ul className="account-auth-benefits">
-                <li><span aria-hidden="true">✓</span> View your orders</li>
-                <li><span aria-hidden="true">✓</span> Keep your favorites close</li>
-                <li><span aria-hidden="true">✓</span> Manage your delivery details</li>
-              </ul>
-            </div>
           </aside>
 
           <div className="account-auth-form-column">
-            <div className="account-auth-intro">
-              <p className="account-auth-kicker">Welcome back</p>
-              <h2>Sign in to Equinemates</h2>
-              <p>Access your orders, saved items, and account details.</p>
-            </div>
+            <h1 className="visually-hidden">Sign in to Equinemates</h1>
+            {shopifyAccountUrl ? (
+              <div className="account-shop-signin">
+                <a className="btn-primary" href={shopifyAccountUrl}>
+                  Sign in with Shop
+                </a>
+              </div>
+            ) : null}
             <div className="clerk-signin-frame">
               <SignIn routing="hash" />
             </div>

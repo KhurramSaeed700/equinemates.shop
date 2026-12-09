@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SignedIn, UserButton, useUser } from "@clerk/nextjs";
 
+import { WishlistDrawer } from "@/components/catalog/wishlist-drawer";
+import { CartDrawer } from "@/components/catalog/cart-drawer";
 import { SiteHeaderDesktopNav } from "@/components/layout/site-header-desktop-nav";
 import { SiteHeaderMobileDrawer } from "@/components/layout/site-header-mobile-drawer";
 import { SiteSearch } from "@/components/layout/site-search";
@@ -35,7 +37,10 @@ export function SiteHeader({
   const { t } = useLanguage();
   const { productSlugs } = useWishlist();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [wishlistOpen, setWishlistOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const cartTriggerRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const mobileNavRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -170,18 +175,29 @@ export function SiteHeader({
 
         <div className="header-utility-right">
           <SiteSettings />
-          <Link
+          <button
             aria-label="Wishlist"
             className="icon-link header-wishlist-link"
-            href="/wishlist"
+            aria-expanded={wishlistOpen}
+            aria-haspopup="dialog"
+            onClick={() => setWishlistOpen(true)}
+            type="button"
           >
             <HeartIcon height={17} width={17} />
             <span className="counter-dot">{productSlugs.length}</span>
-          </Link>
-          <Link aria-label="Cart" className="icon-link" href="/cart">
+          </button>
+          <button
+            aria-expanded={cartOpen}
+            aria-haspopup="dialog"
+            aria-label={`Cart, ${itemCount} items`}
+            className="icon-link"
+            onClick={() => setCartOpen(true)}
+            ref={cartTriggerRef}
+            type="button"
+          >
             <CartIcon height={17} width={17} />
             <span className="counter-dot">{itemCount}</span>
-          </Link>
+          </button>
           <button
             aria-controls="mobile-site-nav"
             aria-expanded={mobileNavOpen}
@@ -208,11 +224,20 @@ export function SiteHeader({
         </div>
       </div>
 
+      {cartOpen ? <CartDrawer signedIn={Boolean(userSignedIn)} onClose={() => setCartOpen(false)} /> : null}
+
+      {wishlistOpen ? <WishlistDrawer signedIn={Boolean(userSignedIn)} onClose={() => setWishlistOpen(false)} /> : null}
+
       <SiteHeaderMobileDrawer
         clerkEnabled={clerkEnabled}
         initialSignedIn={initialSignedIn}
         mobileNavOpen={mobileNavOpen}
         mobileNavRef={mobileNavRef}
+        onOpenCart={() => {
+          cartTriggerRef.current?.focus();
+          setCartOpen(true);
+        }}
+        onOpenWishlist={() => setWishlistOpen(true)}
         openMenu={openMenu}
         setMobileNavOpen={setMobileNavOpen}
         setOpenMenu={setOpenMenu}

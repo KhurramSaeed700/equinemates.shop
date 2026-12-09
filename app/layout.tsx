@@ -186,9 +186,9 @@ export default async function RootLayout({
         >
           <AppProviders>
             <StorefrontShell
-              header={<SiteHeader clerkEnabled={clerkEnabled} initialSignedIn={initialSignedIn} shopMenus={shopMenus} />}
-              footer={<SiteFooter />}
-              popup={<NewsletterPopup />}
+              header={<SiteHeader key="site-header" clerkEnabled={clerkEnabled} initialSignedIn={initialSignedIn} shopMenus={shopMenus} />}
+              footer={<SiteFooter key="site-footer" />}
+              popup={<NewsletterPopup key="newsletter-popup" />}
             >
               {children}
             </StorefrontShell>

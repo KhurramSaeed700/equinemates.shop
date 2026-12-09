@@ -46,8 +46,34 @@ export function ProductDetailActions({
       ),
   );
   const actionsRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const [sticky, setSticky] = useState(false);
   const displayName = previewVariation?.name ?? product.name;
+  useEffect(() => {
+    const title = titleRef.current;
+    if (!title) return;
+
+    const fitTitle = () => {
+      title.style.removeProperty("font-size");
+      let fontSize = parseFloat(window.getComputedStyle(title).fontSize);
+      // Keep the purchase controls stationary while retaining the full title.
+      while (title.scrollHeight > title.clientHeight && fontSize > 10) {
+        fontSize -= 0.5;
+        title.style.fontSize = `${fontSize}px`;
+      }
+    };
+
+    fitTitle();
+    const observer = new ResizeObserver(fitTitle);
+    observer.observe(title);
+    let active = true;
+    void document.fonts.ready.then(() => { if (active) fitTitle(); });
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+  }, [displayName]);
+
   const displaySku = previewVariation?.sku ?? product.sku;
   const displayAsin = previewVariation?.amazonAsin ?? product.amazonAsin;
   const displayPriceUsd = previewVariation?.basePriceUsd ?? product.basePriceUsd;
@@ -102,15 +128,7 @@ export function ProductDetailActions({
     <>
       <section ref={actionsRef} className="panel product-detail-actions">
         <div className="product-detail-title-row">
-          <h1
-            className="product-detail-purchase-title"
-            style={{
-              fontSize: "clamp(1.55rem, 2.1vw, 2.25rem)",
-              letterSpacing: 0,
-              lineHeight: 1.08,
-              maxWidth: "22ch",
-            }}
-          >
+          <h1 ref={titleRef} className="product-detail-purchase-title">
             {displayName}
           </h1>
           {isSignedIn ? (

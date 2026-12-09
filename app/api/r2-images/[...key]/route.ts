@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getImageFromR2 } from "@/lib/server/r2";
+import { getR2ConfigurationStatus } from "@/lib/server/r2-config";
 
 export const runtime = "nodejs";
 
@@ -20,6 +21,17 @@ export async function GET(_request: Request, context: RouteContext) {
 
   if (!isSafeObjectKey(key)) {
     return NextResponse.json({ message: "Image key is invalid." }, { status: 400 });
+  }
+
+  if (
+    process.env.NODE_ENV === "development" &&
+    !getR2ConfigurationStatus().isConfigured
+  ) {
+    const encodedKey = key.split("/").map(encodeURIComponent).join("/");
+    return NextResponse.redirect(
+      `https://equinemates.com/api/r2-images/${encodedKey}`,
+      { status: 307, headers: { "cache-control": "no-store" } },
+    );
   }
 
   try {

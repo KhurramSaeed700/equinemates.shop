@@ -5,7 +5,9 @@ import { FormEvent, useState } from "react";
 import { useCart } from "@/components/providers/cart-provider";
 import { useCurrency } from "@/components/providers/currency-provider";
 
-export function CheckoutForm() {
+import styles from "@/components/catalog/cart-content.module.css";
+
+export function CheckoutForm({ shopifyCheckout }: { shopifyCheckout: boolean }) {
   const { items, clearCart } = useCart();
   const { currency } = useCurrency();
   const [status, setStatus] = useState("");
@@ -18,7 +20,8 @@ export function CheckoutForm() {
       return;
     }
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     setIsSubmitting(true);
     setStatus("");
     try {
@@ -58,7 +61,7 @@ export function CheckoutForm() {
       setStatus(
         `${payload.message ?? "Order created."} Order ${payload.orderId} Invoice ${payload.invoiceId}. Locked ${payload.currency} rate: ${payload.exchangeRateFromPkr} (updated ${payload.exchangeRateUpdatedAt ?? "unknown"}).`,
       );
-      event.currentTarget.reset();
+      form.reset();
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Checkout failed.");
     } finally {
@@ -66,29 +69,78 @@ export function CheckoutForm() {
     }
   };
 
+  async function openShopifyCheckout() {
+    setIsSubmitting(true);
+    setStatus("");
+    try {
+      const response = await fetch("/api/checkout/shopify", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          items: items.map(({ productSlug, quantity }) => ({ productSlug, quantity })),
+        }),
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.checkoutUrl) {
+        throw new Error(payload.message ?? "Could not open Shopify checkout.");
+      }
+      window.location.assign(payload.checkoutUrl);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Could not open Shopify checkout.");
+      setIsSubmitting(false);
+    }
+  }
+
+  if (!items.length) {
+    return status ? <p className={styles.status} role="status">{status}</p> : null;
+  }
+
+  if (shopifyCheckout) {
+    return (
+      <section className={styles.checkoutForm}>
+        <h2>Checkout</h2>
+        <p>Confirm shipping, discounts, and your final total at checkout.</p>
+        <button
+          className="btn-primary"
+          disabled={isSubmitting}
+          onClick={openShopifyCheckout}
+          type="button"
+        >
+          {isSubmitting ? "Opening checkout…" : "Continue to checkout"}
+        </button>
+        {status ? <p className={styles.status} role="alert">{status}</p> : null}
+      </section>
+    );
+  }
+
   return (
-    <form className="panel form-grid compact" onSubmit={onSubmit}>
-      <h3>Checkout</h3>
-      <label>
-        Shipping City
-        <input defaultValue="New York" name="shippingCity" required type="text" />
-      </label>
-      <label className="full-width">
-        Shipping Address
-        <textarea name="shippingAddress" required rows={3} />
-      </label>
-      <label>
-        Payment Method
-        <select defaultValue="card" name="paymentMethod">
-          <option value="card">Credit/Debit Card</option>
-          <option value="bank_transfer">Bank Transfer</option>
-          <option value="wallet">Digital Wallet</option>
-        </select>
-      </label>
+    <form className={styles.checkoutForm} onSubmit={onSubmit}>
+      <fieldset>
+        <legend>Delivery</legend>
+        <label>
+          Shipping address
+          <textarea autoComplete="shipping street-address" name="shippingAddress" required rows={3} />
+        </label>
+        <label>
+          City
+          <input autoComplete="shipping address-level2" name="shippingCity" required type="text" />
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Payment</legend>
+        <label>
+          Payment method
+          <select defaultValue="card" name="paymentMethod">
+            <option value="card">Credit or debit card</option>
+            <option value="bank_transfer">Bank transfer</option>
+            <option value="wallet">Digital wallet</option>
+          </select>
+        </label>
+      </fieldset>
       <button className="btn-primary" disabled={isSubmitting} type="submit">
-        {isSubmitting ? "Processing..." : "Place Order"}
+        {isSubmitting ? "Processing…" : "Place order"}
       </button>
-      {status ? <p className="form-status">{status}</p> : null}
+      {status ? <p className={styles.status} role="status">{status}</p> : null}
     </form>
   );
 }

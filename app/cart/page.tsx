@@ -8,5 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default function CartPage() {
-  return <CartContent />;
+  const shopifyCheckout = Boolean(
+    process.env.SHOPIFY_STORE_DOMAIN &&
+    process.env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN &&
+    process.env.SHOPIFY_VARIANT_MAP,
+  );
+  return <CartContent shopifyCheckout={shopifyCheckout} />;
 }

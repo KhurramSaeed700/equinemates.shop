@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { useCatalogProducts } from "@/components/hooks/useCatalogProducts";
 import { useCart } from "@/components/providers/cart-provider";
 import { useCurrency } from "@/components/providers/currency-provider";
@@ -10,6 +10,7 @@ import { getProductImageSrc } from "@/lib/image-utils";
 import { Product } from "@/lib/types";
 
 export function FrequentlyBoughtTogether({ product }: { product: Product }) {
+  const headingId = useId();
   const { addToCart } = useCart();
   const { formatFromUsd } = useCurrency();
   const mounted = useMounted();
@@ -55,86 +56,63 @@ export function FrequentlyBoughtTogether({ product }: { product: Product }) {
 
   if (!defaults.length) return null;
 
+  const itemCount = selected.length + 1;
+  const formatPrice = (price: number) =>
+    mounted ? formatFromUsd(price) : `$${price.toFixed(2)}`;
+
+  const renderItem = (item: Product, isCurrent = false) => (
+    <>
+      <ProductMedia
+        alt=""
+        className="fbt-media"
+        height={96}
+        src={getProductImageSrc(item.images[0])}
+        width={96}
+      />
+      <span className="fbt-item-details">
+        {isCurrent && <span className="fbt-item-note">Current product</span>}
+        <strong>{item.name}</strong>
+        <span className="fbt-item-price">{formatPrice(item.basePriceUsd)}</span>
+      </span>
+    </>
+  );
+
   return (
-    <div className="panel fbt-panel">
-      <h4>Frequently Bought Together</h4>
-      <div className="fbt-row">
-        <div className="fbt-main">
-          <div className="fbt-card">
-            <ProductMedia
-              alt={product.name}
-              className="fbt-media"
-              height={72}
-              src={getProductImageSrc(product.images[0])}
-              width={72}
-            />
-            <div>
-              <strong>{product.name}</strong>
-              <p className="tiny">
-                {mounted
-                  ? formatFromUsd(product.basePriceUsd)
-                  : `$${product.basePriceUsd.toFixed(2)}`}
-              </p>
-            </div>
-          </div>
+    <section className="panel fbt-panel" aria-labelledby={headingId}>
+      <h4 id={headingId}>Frequently bought together</h4>
+      <ul className="fbt-items">
+        <li className="fbt-item">{renderItem(product, true)}</li>
+        {defaults.map((item) => (
+          <li key={item.slug}>
+            <label className="fbt-item fbt-option">
+              {renderItem(item)}
+              <input
+                type="checkbox"
+                checked={selected.includes(item.slug)}
+                onChange={() => toggle(item.slug)}
+              />
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div className="fbt-actions">
+        <div className="fbt-total" aria-live="polite">
+          <span>Combined total</span>
+          <strong>{formatPrice(combinedTotalUsd)}</strong>
         </div>
-        <div className="fbt-related">
-          {defaults.map((p, idx) => (
-            <Fragment key={p.slug}>
-              <label className="fbt-related-item">
-                <input
-                  type="checkbox"
-                  checked={selected.includes(p.slug)}
-                  onChange={() => toggle(p.slug)}
-                />
-                <ProductMedia
-                  alt={p.name}
-                  className="fbt-media"
-                  height={72}
-                  src={getProductImageSrc(p.images[0])}
-                  width={72}
-                />
-                <div className="fbt-related-info">
-                  <div className="tiny">{p.name}</div>
-                  <div className="tiny strong">
-                    {mounted
-                      ? formatFromUsd(p.basePriceUsd)
-                      : `$${p.basePriceUsd.toFixed(2)}`}
-                  </div>
-                </div>
-              </label>
-              {idx < defaults.length - 1 && (
-                <span className="fbt-sep" aria-hidden="true">
-                  +
-                </span>
-              )}
-            </Fragment>
-          ))}
-        </div>
+        <button
+          className="btn-primary"
+          type="button"
+          onClick={() => {
+            defaults.forEach((item) => {
+              if (selected.includes(item.slug)) addToCart(item, 1);
+            });
+            addToCart(product, 1);
+          }}
+        >
+          Add {itemCount} {itemCount === 1 ? "item" : "items"} to cart
+        </button>
       </div>
-      <div className="fbt-actions action-row">
-        <div>
-          <div className="tiny">Combined total</div>
-          <div className="product-price">
-            {mounted ? formatFromUsd(combinedTotalUsd) : `$${combinedTotalUsd.toFixed(2)}`}
-          </div>
-        </div>
-        <div className="action-row">
-          <button
-            className="btn-secondary"
-            type="button"
-            onClick={() => {
-              // add selected items
-              defaults.forEach((p) => {
-                if (selected.includes(p.slug)) addToCart(p, 1);
-              });
-              addToCart(product, 1);
-            }}
-          >
-            Add Selected to Cart
-          </button>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }

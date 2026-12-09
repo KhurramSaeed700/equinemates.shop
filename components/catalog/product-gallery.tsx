@@ -75,35 +75,15 @@ export function ProductGallery({
     const renderedImageHeight = naturalHeight * imageScale;
     const imageOffsetX = (bounds.width - renderedImageWidth) / 2;
     const imageOffsetY = (bounds.height - renderedImageHeight) / 2;
-    const viewportGap = 16;
-    let previewLeft = bounds.right + viewportGap;
-    let availablePreviewWidth =
-      window.innerWidth - previewLeft - viewportGap;
-    let previewWidth = Math.min(bounds.width, availablePreviewWidth);
-
-    if (availablePreviewWidth < Math.min(320, bounds.width * 0.5)) {
-      previewWidth = Math.min(
-        bounds.width,
-        window.innerWidth - viewportGap * 2,
-      );
-      previewLeft = Math.max(
-        viewportGap,
-        window.innerWidth - previewWidth - viewportGap,
-      );
-      availablePreviewWidth = previewWidth;
-    }
-
-    const previewTop = Math.max(viewportGap, bounds.top);
-    const previewHeight = Math.max(
-      1,
-      Math.min(
-        bounds.height,
-        window.innerHeight - previewTop - viewportGap,
-      ),
+    const previewWidth = bounds.width;
+    const previewHeight = bounds.height;
+    const zoomScale = Math.max(
+      2.5,
+      previewWidth / renderedImageWidth,
+      previewHeight / renderedImageHeight,
     );
-    const zoomScale = 2.5;
-    const lensWidth = Math.min(renderedImageWidth, previewWidth / zoomScale);
-    const lensHeight = Math.min(renderedImageHeight, previewHeight / zoomScale);
+    const lensWidth = previewWidth / zoomScale;
+    const lensHeight = previewHeight / zoomScale;
     const pointerX = event.clientX - bounds.left;
     const pointerY = event.clientY - bounds.top;
     const lensCenterX = Math.min(
@@ -121,26 +101,6 @@ export function ProductGallery({
     const backgroundX = previewWidth / 2 - imageX * zoomedImageWidth;
     const backgroundY = previewHeight / 2 - imageY * zoomedImageHeight;
 
-    zoomStage.style.setProperty("--product-lens-left", `${lensCenterX}px`);
-    zoomStage.style.setProperty("--product-lens-top", `${lensCenterY}px`);
-    zoomStage.style.setProperty("--product-lens-width", `${lensWidth}px`);
-    zoomStage.style.setProperty("--product-lens-height", `${lensHeight}px`);
-    zoomStage.style.setProperty(
-      "--product-zoom-preview-left",
-      `${previewLeft}px`,
-    );
-    zoomStage.style.setProperty(
-      "--product-zoom-preview-top",
-      `${previewTop}px`,
-    );
-    zoomStage.style.setProperty(
-      "--product-zoom-preview-width",
-      `${Math.max(1, Math.min(previewWidth, availablePreviewWidth))}px`,
-    );
-    zoomStage.style.setProperty(
-      "--product-zoom-preview-height",
-      `${Math.max(1, previewHeight)}px`,
-    );
     zoomStage.style.setProperty(
       "--product-zoom-width",
       `${zoomedImageWidth}px`,
@@ -290,17 +250,17 @@ export function ProductGallery({
               height={420}
               className="product-gallery-main"
             />
+            {isZooming ? (
+              <span
+                aria-hidden="true"
+                className="product-gallery-zoom-preview"
+                style={{
+                  backgroundImage: `url(${JSON.stringify(activeImage)})`,
+                }}
+              />
+            ) : null}
           </button>
         </div>
-        {isZooming ? (
-          <div
-            aria-hidden="true"
-            className="product-gallery-zoom-preview"
-            style={{
-              backgroundImage: `url(${JSON.stringify(activeImage)})`,
-            }}
-          />
-        ) : null}
       </div>
       <div className="product-gallery-thumbs">
         {safeImages.map((img, index) => (
@@ -313,6 +273,11 @@ export function ProductGallery({
                 : "gallery-thumb-btn"
             }
             onClick={() => selectImage(index)}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") {
+                selectImage(index);
+              }
+            }}
             aria-label={`Show image ${index + 1}`}
           >
             <ProductMedia
