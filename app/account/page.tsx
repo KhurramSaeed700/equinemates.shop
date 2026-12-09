@@ -14,24 +14,7 @@ export const metadata: Metadata = {
   description: "Sign in to manage your Equinemates account, orders, and saved items.",
 };
 
-function getShopifyAccountUrl() {
-  const value = process.env.SHOPIFY_CUSTOMER_ACCOUNT_URL;
-  if (!value) return null;
-
-  try {
-    const url = new URL(value);
-    if (url.protocol === "https:" && !url.username && !url.password) {
-      return url.href;
-    }
-  } catch {
-    return null;
-  }
-
-  return null;
-}
-
 export default function AccountPage() {
-  const shopifyAccountUrl = getShopifyAccountUrl();
   const clerkEnabled = isClerkEnabledFromKey(
     process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
   );
@@ -66,13 +49,6 @@ export default function AccountPage() {
 
           <div className="account-auth-form-column">
             <h1 className="visually-hidden">Sign in to Equinemates</h1>
-            {shopifyAccountUrl ? (
-              <div className="account-shop-signin">
-                <a className="btn-primary" href={shopifyAccountUrl}>
-                  Sign in with Shop
-                </a>
-              </div>
-            ) : null}
             <div className="clerk-signin-frame">
               <SignIn routing="hash" />
             </div>
