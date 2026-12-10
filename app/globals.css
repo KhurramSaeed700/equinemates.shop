@@ -4084,6 +4084,72 @@ html[data-theme="dark"] .clerk-signin-frame .cl-footer {
 }
 
 /* Keep provider rows compact while preserving their visible labels. */
+/* Clerk's custom Shop connection keeps its brand colors in either theme. */
+.account-shop-preview {
+  display: grid;
+  justify-items: center;
+}
+
+.account-shop-preview button {
+  cursor: default;
+}
+
+html .clerk-signin-frame :is(
+  .cl-socialButtonsBlockButton__shop,
+  .cl-socialButtonsBlockButton__custom_shop,
+  .cl-socialButtonsBlockButton__oauth_custom_shop
+) {
+  position: relative;
+  justify-self: center;
+  align-self: center;
+  width: max-content;
+  max-width: 100%;
+  min-width: min(13rem, 100%);
+  min-height: 3.35rem;
+  margin-inline: auto;
+  margin-bottom: 2rem;
+  padding-inline: 1.5rem;
+  box-shadow: none !important;
+  background: #5433eb !important;
+  border-color: #5433eb !important;
+  border-radius: 999px;
+  color: #fff !important;
+}
+
+html .clerk-signin-frame :is(
+  .cl-socialButtonsBlockButton__shop,
+  .cl-socialButtonsBlockButton__custom_shop,
+  .cl-socialButtonsBlockButton__oauth_custom_shop
+):hover {
+  background: #4324ca !important;
+  border-color: #4324ca !important;
+}
+
+html .clerk-signin-frame :is(
+  .cl-socialButtonsBlockButton__shop,
+  .cl-socialButtonsBlockButton__custom_shop,
+  .cl-socialButtonsBlockButton__oauth_custom_shop
+) .cl-socialButtonsBlockButtonText {
+  color: #fff !important;
+  font-weight: 700;
+}
+
+html .clerk-signin-frame :is(
+  .cl-socialButtonsBlockButton__shop,
+  .cl-socialButtonsBlockButton__custom_shop,
+  .cl-socialButtonsBlockButton__oauth_custom_shop
+)::after {
+  content: "or" / "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 0.65rem);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+}
+
 .clerk-signin-frame .cl-socialButtonsBlockButton {
   min-height: 2.75rem;
 }
@@ -4464,11 +4530,11 @@ html[data-theme="dark"] .cl-footerActionLink {
 .site-settings-panel {
   position: absolute;
   top: calc(100% + 0.65rem);
-  right: 0;
+  inset-inline-end: 0;
   z-index: 120;
   display: grid;
-  width: min(21rem, calc(100vw - 1.5rem));
-  padding: 0.85rem;
+  width: min(15rem, calc(100vw - 1.5rem));
+  padding: 0.7rem;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -4476,16 +4542,17 @@ html[data-theme="dark"] .cl-footerActionLink {
   box-shadow: 0 18px 48px rgb(0 0 0 / 18%);
 }
 
-[dir="rtl"] .site-settings-panel {
-  right: auto;
-  left: 0;
+@media (min-width: 981px) {
+  .site-settings-panel {
+    inset-inline-end: -1.5rem;
+  }
 }
 
 .site-settings-heading {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.1rem 0.1rem 0.7rem;
+  padding: 0.1rem 0.1rem 0.55rem;
   font-size: 0.92rem;
 }
 
@@ -4497,7 +4564,7 @@ html[data-theme="dark"] .cl-footerActionLink {
 .site-settings-section {
   display: grid;
   gap: 0.48rem;
-  padding: 0.72rem 0;
+  padding: 0.55rem 0;
   border-top: 1px solid var(--line);
 }
 
@@ -4523,7 +4590,7 @@ html[data-theme="dark"] .cl-footerActionLink {
 
 .site-settings-segments {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid var(--line);
   background: var(--bg-elevated);
 }
@@ -4574,9 +4641,11 @@ html[data-theme="dark"] .cl-footerActionLink {
 }
 
 .site-settings-language-select {
-  width: 100%;
-  min-height: 40px;
-  padding: 0.48rem 2.1rem 0.48rem 0.65rem;
+  justify-self: start;
+  max-width: 100%;
+  min-height: 38px;
+  padding-block: 0.4rem;
+  padding-inline: 0.65rem 0.4rem;
   border: 1px solid var(--line);
   background: var(--bg-elevated);
   color: var(--ink);
@@ -13521,4 +13590,28 @@ html[data-theme="dark"] .account-shop-signin .btn-primary:hover {
   margin: 0;
   color: var(--ink-soft);
   font-size: 0.875rem;
+}
+
+.account-loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: #fff;
+}
+
+html:has(.account-loading-screen) {
+  overflow: hidden;
+}
+
+body:has(.account-loading-screen) {
+  visibility: hidden;
+}
+
+.account-loading-screen {
+  visibility: visible;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  color: #161616;
 }
