@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export function AccountReady({ children }: { children: ReactNode }) {
+export function AccountReady({ children, usesLocalLiveKey }: {
+  children: ReactNode;
+  usesLocalLiveKey: boolean;
+}) {
   const content = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "slow">("loading");
 
@@ -38,12 +41,18 @@ export function AccountReady({ children }: { children: ReactNode }) {
 
   return (
     <div ref={content}>
-      {status !== "ready" && (
-        <div className="account-loading-screen" role="status" aria-label={status === "loading" ? "Loading account" : undefined}>
-          {status === "slow" && <p>Sign-in is taking longer than expected. Refresh the page to try again.</p>}
-        </div>
+      {status === "loading" && (
+        <div className="account-loading-screen" role="status" aria-label="Loading account" />
       )}
-      {children}
+      {status === "slow" && (
+        <section className="panel" role="status">
+          <h1>Account sign-in is unavailable</h1>
+          <p>{usesLocalLiveKey && ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)
+            ? "Clerk production keys cannot sign in on localhost. Use your Clerk development keys for this address."
+            : "Refresh the page to try again."}</p>
+        </section>
+      )}
+      <div hidden={status === "slow"}>{children}</div>
     </div>
   );
 }

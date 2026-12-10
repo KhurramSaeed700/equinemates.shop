@@ -35,7 +35,10 @@ export default function AccountPage() {
   }
 
   return (
-    <AccountReady>
+    <AccountReady usesLocalLiveKey={
+      process.env.NODE_ENV === "development" &&
+      Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith("pk_live_"))
+    }>
       <section className="clerk-account-panel">
         <SignedOut>
           <div className="account-auth-shell">
