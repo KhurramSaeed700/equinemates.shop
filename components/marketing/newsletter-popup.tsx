@@ -25,7 +25,7 @@ export function NewsletterPopup() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    if (!mounted || pathname !== "/") {
+    if (!mounted || pathname !== "/dev") {
       return;
     }
 
@@ -118,7 +118,7 @@ export function NewsletterPopup() {
     }
   }
 
-  if (!mounted || pathname !== "/" || !open) {
+  if (!mounted || pathname !== "/dev" || !open) {
     return null;
   }
 

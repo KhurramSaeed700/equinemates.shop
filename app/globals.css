@@ -13631,3 +13631,19 @@ body:has(.account-loading-screen) {
   text-align: center;
   color: #161616;
 }
+
+.storefront-coming-soon {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.storefront-coming-soon h1 {
+  max-width: 29ch;
+  font-family: var(--font-sora), sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.75rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}

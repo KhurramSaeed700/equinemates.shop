@@ -137,7 +137,7 @@ export function SiteHeader({
         </div>
 
         <div className="header-logo-wrap">
-          <Link aria-label="Go to homepage" className="brand-mark" href="/">
+          <Link aria-label="Go to homepage" className="brand-mark" href="/dev">
             <Image
               alt="Equinemates"
               className="brand-mark-image brand-mark-image-full brand-mark-image-light"
