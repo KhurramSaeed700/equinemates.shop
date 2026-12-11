@@ -22,7 +22,7 @@ export default function CatalogRequestPage() {
           <a className="btn-primary" href={PRODUCT_CATALOG_URL} target="_blank" rel="noopener noreferrer">
             View Digital Catalog ↗
           </a>
-          <Link className="btn-secondary" href="/wholesale">
+          <Link className="btn-secondary" href="/wholesale/quote">
             Need bulk pricing?
           </Link>
         </div>

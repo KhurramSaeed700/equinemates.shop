@@ -65,10 +65,10 @@ export async function SiteFooter() {
               <Link href="/catalog-request">Catalog Request</Link>
             </li>
             <li>
-              <Link href="/wholesale">Wholesale Inquiry</Link>
+              <Link href="/wholesale/quote">Wholesale Inquiry</Link>
             </li>
             <li>
-              <Link href="/b2b">B2B &amp; Bulk Orders</Link>
+              <Link href="/wholesale">B2B &amp; Bulk Orders</Link>
             </li>
           </ul>
         </section>

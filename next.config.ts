@@ -33,6 +33,9 @@ function getR2RemotePatterns(): NonNullable<NextConfig["images"]>["remotePattern
 }
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: "/b2b", destination: "/wholesale", permanent: true }];
+  },
   images: {
     remotePatterns: getR2RemotePatterns(),
   },

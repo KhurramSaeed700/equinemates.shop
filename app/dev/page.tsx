@@ -43,7 +43,7 @@ export default async function Home() {
             <Link className="btn-primary" href="/products">
               Shop Collection
             </Link>
-            <Link className="btn-secondary" href="/wholesale">
+            <Link className="btn-secondary" href="/wholesale/quote">
               Wholesale Quote
             </Link>
           </div>
