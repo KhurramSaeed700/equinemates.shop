@@ -69,3 +69,80 @@ Use this file as the quick taste reference before making frontend or admin UI ch
 - Compare neighboring elements visually, not just by CSS values.
 - Watch for hidden grid columns, unused optional buttons, or reserved layout space that makes fields look shorter than they should.
 - If a change is made from a screenshot note, match the visible intent first: spacing, alignment, width, height, and visual weight.
+
+## Storefront Preferences
+
+These notes summarize explicit feedback in this conversation. Earlier requests describe intended behavior. Verify implementation in the current code before assuming they are complete.
+
+- Keep website text minimal. Remove repeated headings, filler marketing copy, source labels, and unnecessary explanations. Preserve required instructions and meaningful status feedback.
+- Use the site's established fonts, colors, and logo. Avoid mismatched card backgrounds, accidental two-tone panels, and visible seams.
+- Constrain wide desktop layouts with comfortable side margins. Avoid stretching content across a wide monitor.
+- Product titles should be smaller and occupy a stable vertical area so switching variants does not move the price, options, or purchase controls.
+- Product photos should show the full product clearly. Image backgrounds should be pure white in both themes, with no dark letterboxing or silver surrounding area.
+- Hovering gallery thumbnails should select that image. Zoom should appear within the main product image area.
+- Each product gallery should contain only that product's images. Different collar designs need separate listings. Match image, SKU, title, and description.
+- Search results need recognizable product photos and readable names, with tight spacing between rows.
+- Frequently bought together should show every item in a vertical list with larger photos, visible selection controls, total price, and a clear add-selected-items action.
+- Adding a bundle should produce separate feedback for each item added.
+- Wishlist should open as a side drawer like the cart.
+- New badges need strong contrast against the underlying image in either theme.
+- Site settings should be a compact popover near its trigger. Keep language text and its chevron close together.
+- Newsletter popup should be larger, readable, centered in the viewport, and styled with the website's fonts and colors.
+- Account login should fit comfortably within the viewport, with little copy and a centered Shop button.
+- Shop login should use its recognizable purple appearance consistently in light and dark modes, with a small Shopify icon and a centered OR between Shop and Clerk.
+- Login controls should have smooth, complete corners and no clipped edges.
+- Show a white loading screen until the account interface is ready, avoiding partially rendered cards and layout jumps. Provide a recoverable failure state.
+- Clerk production credentials and localhost compatibility need actual verification. Do not hide development mode through cosmetic changes or create an alternate login view without a request.
+
+## Wholesale and Public Homepage
+
+- The public root page is a branded coming-soon page with logo, concise message, contact details, and social links. It has no navbar.
+- The developing storefront is at /dev.
+- Wholesale landing page is /wholesale. /b2b redirects there. The existing detailed quote form is at /wholesale/quote.
+- Correct public contact email is info@equinemates.com. It supersedes the earlier thequeenmates.com spelling.
+- Wholesale hero should have text on the left and a photo on the right, stacking on mobile. The full-width banner was rejected.
+- Use https://bio.site/equinemates for brand wording, catalog links, social links, and product naming. Revisit the source when asked.
+- Current copy direction is concise catalog, business orders, connect with us, and products on Amazon wording.
+- When the user asks for text changes only, keep images and layout intact.
+
+## Images and Product Data
+
+- Prioritize the user's real catalog photos and spreadsheet data. Inspect for visible third-party logos and match the photo to the correct product.
+- Avoid schematic SVG product illustrations like the original hoof rasp card.
+- Product images should feature the actual object clearly against a simple background.
+- AI generation is allowed when a suitable real photo cannot be found. The user explicitly authorized this fallback.
+- Choose external photos whose licenses allow use without visible credit. Do not introduce source or photographer text into the customer-facing page.
+- Stock facility images must not be described as verified photos of Equinemates facilities. Prefer authentic company images when supplied.
+- User photo library is /run/media/ks-hp/New Volume/Libraries/Downloads/Business product catalog nov26/combined/
+- Product workbook is /run/media/ks-hp/New Volume/Libraries/Downloads/Business product catalog nov26/Veterinary-supplier-product-database.xlsx
+- Alternative mount alias may be /home/ks-hp/Videos/Code 2026/equinemates shop/code/equinemates.shop for this repository. Check availability before using paths.
+
+## Animation and Loading Behavior
+
+- Explicit requests so far concern preventing layout shifts and partial login rendering, thumbnail hover selection, in-place zoom, and drawer interactions.
+- No specific animation duration or easing has been chosen by the user. Do not invent one as an established preference.
+- Maintain readable, stable controls during state changes.
+
+## Change History
+
+This is a retrospective summary from the conversation, not a commit-by-commit audit.
+
+- Through 2026-12-10 — Requested storefront improvements to product titles, gallery zoom and hover, image matching, badges, bundle layout and notifications, wishlist drawer, search thumbnails, desktop margins, settings popover, newsletter, and login layout/loading.
+- 2026-12-10 — Requested public coming-soon root, storefront at /dev, and wholesale landing page. Renamed /b2b to /wholesale with a redirect and retained the quote form at /wholesale/quote.
+- 2026-12-10 — Requested wholesale catalog, social links, and product information inspired by the Equinemates Bio Site.
+- 2026-12-11 — Corrected contact email to info@equinemates.com.
+- 2026-12-11 — Requested clearer real product imagery, factory/workspace/warehouse imagery, and minimal visible copy. Rejected source credits on the page.
+- 2026-12-11 — Authorized AI product imagery as a fallback, then supplied a local photo collection and product workbook. A real catalog hoof rasp image was selected for the wholesale category.
+- 2026-12-11 — Rejected the overly wide wholesale hero. Requested left-side text and right-side image.
+- 2026-12-11 — Requested a further Bio Site review limited to wording. Wholesale copy was shortened around catalog browsing and business enquiries.
+- 2026-12-11 — Requested persistent preferences and change history for future agents. Added this continuity guidance and a root AGENTS.md entry point.
+
+## Handoff Maintenance
+
+- Before editing, read this file and inspect the relevant code and current Git status.
+- After meaningful feedback, update the relevant preference and append a concise dated history entry.
+- Record user decisions as decisions, and verify implementation separately.
+- Resolve conflicting preferences using the latest explicit request. Remove superseded guidance or mark it clearly.
+- Keep notes factual and concise. Avoid duplicating the full conversation.
+- Local changes, commits, pushes, and deployments are separate states. Report only verified states.
+- 2026-12-11 — Requested a repository that is easier for future agents and developers to understand with less repeated context. Added focused architecture, setup, verification, and handoff documentation linked from README.md and AGENTS.md.

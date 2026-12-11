@@ -35,25 +35,25 @@ const brandLinks = [
 export default function Home() {
   const email = "info@equinemates.com";
   return <div className={styles.page}>
-    <div className={styles.notice}><span>We’re open for B2B & bulk order enquiries.</span></div>
+    <div className={styles.notice}><span>For business orders, connect with Equinemates.</span></div>
     <header className={styles.header}>
       <Link href="/" aria-label="Equinemates home"><Image src="/logo-t.png" width={190} height={65} alt="Equinemates" priority className={styles.logo} /></Link>
-      <nav aria-label="Main navigation"><a href="#products">Our products</a><a href="#catalogs">Catalogs</a><a href="#contact" className={styles.navContact}>Let’s talk business ↗</a></nav>
+      <nav aria-label="Main navigation"><a href="#products">Our products</a><a href="#catalogs">Catalogs</a><a href="#contact" className={styles.navContact}>Business orders ↗</a></nav>
     </header>
     <main>
       <section className={styles.hero}>
-        <div className={styles.heroCopy}><p className={styles.eyebrow}>EQUINEMATES · BUSINESS ENQUIRIES</p>
-          <h1>Your next<br />great partnership<br /><em>starts here.</em></h1>
-          <p>Horse, rider, and pet essentials for your business. Connect with us for bulk orders, product catalogs, and wholesale enquiries.</p>
-          <a className={styles.primary} href="#contact">Discuss a bulk order <span>↗</span></a>
-          <p className={styles.heroNote}>For retailers, distributors, stables & business buyers</p>
+        <div className={styles.heroCopy}><p className={styles.eyebrow}>EQUINEMATES · WHOLESALE</p>
+          <h1>Horse. Rider. Pet.<br /><em>Equinemates.</em></h1>
+          <p>Explore our catalog and connect with us for business orders.</p>
+          <a className={styles.primary} href="#contact">Connect with us <span>↗</span></a>
+          <p className={styles.heroNote}>For retailers, distributors & stables</p>
         </div>
         <div className={styles.heroImage}><Image src="/collection banner/horse-banner.webp" alt="Horse wearing a leather bridle and bit" fill priority sizes="(max-width: 760px) 100vw, 50vw" /></div>
       </section>
       <section className={styles.section} aria-labelledby="operations-heading">
         <div className={styles.sectionHead}>
           <div><p className={styles.eyebrow}>CRAFT · WORKSPACE · STOCK</p><h2 id="operations-heading">From the workbench to the warehouse.</h2></div>
-          <p>Talk to our team about product specifications, availability, and your next wholesale order.</p>
+          <p>Ask about specifications, stock, and order requirements.</p>
         </div>
         <div className={styles.operations}>
           {[
@@ -69,39 +69,39 @@ export default function Home() {
         </div>
       </section>
       <section id="products" className={styles.section}>
-        <div className={styles.sectionHead}><div><p className={styles.eyebrow}>EXPLORE OUR RANGE</p><h2>Products with purpose.</h2></div><p>A glimpse of our range. Contact us for product details, available options, and bulk pricing.</p></div>
+        <div className={styles.sectionHead}><div><p className={styles.eyebrow}>EXPLORE OUR RANGE</p><h2>Explore our range.</h2></div><p>Ask us about options and wholesale pricing.</p></div>
         <div className={styles.collections}>{collections.map(item => <article key={item.title}><div className={styles.collectionImage}><Image src={item.image} alt={item.title} fill sizes="(max-width: 760px) 100vw, 33vw" /></div><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
       </section>
       <section id="catalogs" className={styles.catalogs}>
         <div>
           <p className={styles.eyebrow}>OUR PRODUCT CATALOG</p>
-          <h2>Find the right fit for your business.</h2>
-          <p>Browse the digital catalog and send us the products and quantities you’re interested in for a wholesale quote.</p>
+          <h2>Equinemates Catalog</h2>
+          <p>Browse the range. Send us your product choices and quantities for a quote.</p>
         </div>
         <a className={styles.catalogCard} href={PRODUCT_CATALOG_URL} target="_blank" rel="noopener noreferrer">
           <Image src="/b2b/catalog.webp" alt="" width={96} height={112} />
-          <span><strong>Equinemates Catalog</strong><small>Open digital catalog (new tab)</small></span>
+          <span><strong>Equinemates Catalog</strong><small>Browse catalog</small></span>
           <span aria-hidden="true">↗</span>
         </a>
       </section>
       <section className={styles.section} aria-labelledby="featured-products">
         <div className={styles.sectionHead}>
-          <div><p className={styles.eyebrow}>FEATURED PRODUCTS</p><h2 id="featured-products">A closer look at our tack.</h2></div>
-          <p>See individual listings on Amazon. For bulk quantities and wholesale pricing, <a href="#contact">contact our team</a>.</p>
+          <div><p className={styles.eyebrow}>ON AMAZON</p><h2 id="featured-products">Our products on Amazon.</h2></div>
+          <p>Browse individual listings or <a href="#contact">ask about business orders</a>.</p>
         </div>
         <ul className={styles.featuredProducts}>
           {featuredProducts.map(({ name, image, asin }) => (
             <li key={asin}>
               <a href={`https://www.amazon.com/dp/${asin}`} target="_blank" rel="noopener noreferrer">
                 <Image src={`/b2b/${image}.webp`} alt="" width={88} height={88} />
-                <span><strong>{name}</strong><small>View on Amazon (new tab)</small></span>
+                <span><strong>{name}</strong><small>View on Amazon</small></span>
                 <span aria-hidden="true">↗</span>
               </a>
             </li>
           ))}
         </ul>
       </section>
-      <section id="contact" className={`${styles.section} ${styles.contact}`}><div><p className={styles.eyebrow}>LET’S WORK TOGETHER</p><h2>Tell us about<br />your bulk order.</h2><p>Share what you’re looking for. We’ll help you explore product options, catalogs, pricing, and order requirements.</p><a className={styles.email} href={`mailto:${email}`}>{email} ↗</a><div className={styles.development}><span>BUSINESS ENQUIRIES</span><h3>Let’s grow together.</h3><p>Use the <Link href="/wholesale/quote">wholesale quote form</Link> if you need to attach purchase specifications or tender files.</p></div></div><B2BContactForm /></section>
+      <section id="contact" className={`${styles.section} ${styles.contact}`}><div><p className={styles.eyebrow}>BUSINESS ORDERS</p><h2>Connect with us.</h2><p>Tell us which products you need and your quantities.</p><a className={styles.email} href={`mailto:${email}`}>{email} ↗</a><div className={styles.development}><span>BUSINESS ENQUIRIES</span><h3>Need to send specifications?</h3><p>Attach your files with the <Link href="/wholesale/quote">wholesale quote form</Link>.</p></div></div><B2BContactForm /></section>
     </main>
     <footer className={styles.footer}><strong>EQUINEMATES</strong><nav aria-label="Equinemates social links">{brandLinks.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}</nav><span>© {new Date().getFullYear()} Equinemates</span></footer>
   </div>;
