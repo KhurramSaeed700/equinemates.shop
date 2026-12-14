@@ -103,6 +103,7 @@ These notes summarize explicit feedback in this conversation. Earlier requests d
 - Wholesale hero should have text on the left and a photo on the right, stacking on mobile. The full-width banner was rejected.
 - Use https://bio.site/equinemates for brand wording, catalog links, social links, and product naming. Revisit the source when asked.
 - Current copy direction is concise catalog, business orders, connect with us, and products on Amazon wording.
+- Use professional, buyer-facing “Wholesale & business orders” wording with a descriptive “Explore wholesale” link on the coming-soon page.
 - When the user asks for text changes only, keep images and layout intact.
 
 ## Images and Product Data
@@ -146,3 +147,9 @@ This is a retrospective summary from the conversation, not a commit-by-commit au
 - Keep notes factual and concise. Avoid duplicating the full conversation.
 - Local changes, commits, pushes, and deployments are separate states. Report only verified states.
 - 2026-12-11 — Requested a repository that is easier for future agents and developers to understand with less repeated context. Added focused architecture, setup, verification, and handoff documentation linked from README.md and AGENTS.md.
+
+- 2026-12-15 — Updated the coming-soon wholesale invitation to “Wholesale & business orders?” with “Explore wholesale” linking to /wholesale.
+
+- 2026-12-15 — Storefront hero banners must support left/right swiping on mobile, preserve vertical scrolling, and retain dot navigation.
+
+- 2026-12-15 — Coming-soon wholesale navigation should be a prominent, easily clickable button using the existing primary button style.

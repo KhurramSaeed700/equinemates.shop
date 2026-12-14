@@ -23,9 +23,10 @@ export default function ComingSoonPage() {
         </div>
         <h1>Coming soon</h1>
         <p>Our ecommerce store is under development and will be live soon.</p>
+        <p>Wholesale &amp; business orders</p>
+        <Link className="btn-primary" href="/wholesale">Explore wholesale <span aria-hidden="true">↗</span></Link>
         <div className="storefront-coming-soon-links">
           <a href="mailto:info@equinemates.com">info@equinemates.com</a>
-          <Link href="/wholesale">Wholesale enquiries</Link>
           {socialProfiles.map(({ name, url }) => <a key={name} href={url}>{name}</a>)}
         </div>
       </section>
