@@ -1,3 +1,4 @@
+import { guardPublicContent } from "@/lib/server/content-protection";
 import { NextResponse } from "next/server";
 
 import { getCatalogProducts } from "@/lib/server/catalog-products";
@@ -54,10 +55,14 @@ function appendProduct(
 }
 
 export async function GET(request: Request) {
+  const blocked = guardPublicContent(request, "catalog");
+  if (blocked) return blocked;
+
   const { searchParams } = new URL(request.url);
-  const slugs = parseList(searchParams.get("slugs"));
+  const slugs = parseList(searchParams.get("slugs")).slice(0, MAX_LIMIT);
   const excluded = new Set(parseList(searchParams.get("exclude")));
-  const limit = parseLimit(searchParams.get("limit"));
+  const requestedLimit = parseLimit(searchParams.get("limit"));
+  const limit = requestedLimit ?? MAX_LIMIT;
   const mode = searchParams.get("mode") === "related" ? "related" : "direct";
   const products = await getCatalogProducts();
   const productsBySlug = new Map(products.map((product) => [product.slug, product]));
@@ -83,7 +88,7 @@ export async function GET(request: Request) {
   }
 
   const shouldAppendFallback =
-    slugs.length === 0 || (typeof limit === "number" && result.length < limit);
+    slugs.length === 0 || (typeof requestedLimit === "number" && result.length < requestedLimit);
 
   if (shouldAppendFallback) {
     for (const product of products) {

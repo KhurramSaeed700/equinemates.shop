@@ -28,6 +28,7 @@ app/layout.tsx loads global fonts, Clerk, app providers, navigation data, and st
 | Sign-in/loading | app/account/, lib/clerk.ts, app/layout.tsx |
 | Catalog reads/writes | lib/server/catalog-products.ts, lib/server/catalog-categories.ts |
 | Catalog types and legacy fixtures | lib/catalog.ts, lib/types.ts, lib/catalog-availability.ts |
+| Watermarks and extraction deterrents | lib/server/image-watermark.ts, lib/server/content-protection.ts, docs/CONTENT_PROTECTION.md |
 | Product image URLs | lib/image-utils.ts, app/api/r2-images/, lib/server/r2.ts |
 | Upload configuration | lib/server/r2-config.ts, app/api/admin/uploads/ |
 | Admin authorization | lib/server/admin-auth.ts, lib/server/admin-directory.ts |

@@ -3,6 +3,9 @@ import { NextResponse } from "next/server";
 import { getImageFromR2 } from "@/lib/server/r2";
 import { getR2ConfigurationStatus } from "@/lib/server/r2-config";
 
+import { guardPublicContent } from "@/lib/server/content-protection";
+import { watermarkProductImage } from "@/lib/server/image-watermark";
+
 export const runtime = "nodejs";
 
 type RouteContext = {
@@ -15,7 +18,10 @@ function isSafeObjectKey(key: string): boolean {
   return Boolean(key) && !key.split("/").some((segment) => segment === "..");
 }
 
-export async function GET(_request: Request, context: RouteContext) {
+export async function GET(request: Request, context: RouteContext) {
+  const blocked = guardPublicContent(request, "images", 300);
+  if (blocked) return blocked;
+
   const { key: keySegments = [] } = await context.params;
   const key = keySegments.join("/");
 
@@ -36,16 +42,16 @@ export async function GET(_request: Request, context: RouteContext) {
 
   try {
     const image = await getImageFromR2(key);
-    const headers = new Headers({
-      "cache-control": image.cacheControl,
-      "content-type": image.contentType,
+    const input = Buffer.from(await new Response(image.body).arrayBuffer());
+    const output = await watermarkProductImage(input);
+    return new Response(new Uint8Array(output), {
+      headers: {
+        "Cache-Control": "public, max-age=86400",
+        "Content-Type": "image/webp",
+        "X-Content-Type-Options": "nosniff",
+        "Cross-Origin-Resource-Policy": "same-origin",
+      },
     });
-
-    if (typeof image.contentLength === "number") {
-      headers.set("content-length", String(image.contentLength));
-    }
-
-    return new Response(image.body, { headers });
   } catch (error) {
     const message =
       error instanceof Error ? error.message : "Could not load image from R2.";
@@ -61,6 +67,6 @@ export async function GET(_request: Request, context: RouteContext) {
       error,
     });
 
-    return NextResponse.json({ message }, { status });
+    return NextResponse.json({ message: status === 404 ? "Image not found." : "Image unavailable." }, { status });
   }
 }

@@ -1,11 +1,15 @@
+import { guardPublicContent } from "@/lib/server/content-protection";
 import { NextResponse } from "next/server";
 
 import { filterProducts, searchSuggestions } from "@/lib/server/catalog-products";
 import { ProductCategory } from "@/lib/types";
 
 export async function GET(request: Request) {
+  const blocked = guardPublicContent(request, "catalog");
+  if (blocked) return blocked;
+
   const { searchParams } = new URL(request.url);
-  const query = searchParams.get("q") ?? "";
+  const query = (searchParams.get("q") ?? "").slice(0, 200);
   const category = searchParams.get("category") as ProductCategory | null;
   const min = searchParams.get("min");
   const max = searchParams.get("max");
@@ -43,6 +47,6 @@ export async function GET(request: Request) {
       sku: product.sku,
       image: product.images[0],
     })),
-    results,
+    results: results.slice(0, 100),
   });
 }

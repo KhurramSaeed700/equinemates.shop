@@ -153,3 +153,5 @@ This is a retrospective summary from the conversation, not a commit-by-commit au
 - 2026-12-15 — Storefront hero banners must support left/right swiping on mobile, preserve vertical scrolling, and retain dot navigation.
 
 - 2026-12-15 — Coming-soon wholesale navigation should be a prominent, easily clickable button using the existing primary button style.
+
+- 2026-12-15 — Requested image watermarks and controls to deter automated extraction. Use server-rendered Equinemates branding on delivered product images and preserve usable shopping/accessibility. Public content remains copyable.

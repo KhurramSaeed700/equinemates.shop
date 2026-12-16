@@ -88,19 +88,34 @@ export function useCatalogProducts({
 
     const controller = new AbortController();
 
-    void fetch(`/api/catalog/products?${queryString}`, {
-      cache: "no-store",
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        if (!response.ok) {
-          throw new Error(
-            `Failed to load catalog products: ${response.status}`,
-          );
-        }
+    const params = new URLSearchParams(queryString);
+    const requestedSlugs = params.get("slugs")?.split(",") ?? [];
+    const queries: string[] = [];
+    // Keep large carts and wishlists working within the public API response cap.
+    if (!params.has("limit") && !params.has("mode") && requestedSlugs.length > 100) {
+      for (let index = 0; index < requestedSlugs.length; index += 100) {
+        const batch = new URLSearchParams(params);
+        batch.set("slugs", requestedSlugs.slice(index, index + 100).join(","));
+        queries.push(batch.toString());
+      }
+    } else {
+      queries.push(queryString);
+    }
 
-        const data = (await response.json()) as CatalogProductsResponse;
-        setProducts(Array.isArray(data.products) ? data.products : []);
+    void Promise.all(queries.map(async (query) => {
+      const response = await fetch(`/api/catalog/products?${query}`, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to load catalog products: ${response.status}`);
+      }
+      const data = (await response.json()) as CatalogProductsResponse;
+      return Array.isArray(data.products) ? data.products : [];
+    }))
+      .then((batches) => {
+        if (controller.signal.aborted) return;
+        setProducts(batches.flat());
         setResolvedQueryString(queryString);
       })
       .catch((error: unknown) => {

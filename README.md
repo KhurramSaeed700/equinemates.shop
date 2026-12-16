@@ -8,6 +8,7 @@ Next.js 16 App Router storefront and wholesale site, built with React 19, TypeSc
 - [Architecture and task-to-file map](docs/CODEBASE_MAP.md)
 - [UI preferences and decision history](CODEX_UI_PREFERENCES.md)
 - [Agent working instructions](AGENTS.md)
+- [Content protection and limitations](docs/CONTENT_PROTECTION.md)
 
 ## Local development
 

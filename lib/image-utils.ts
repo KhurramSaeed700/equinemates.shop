@@ -35,7 +35,7 @@ export function isMissingProductImageSrc(src: string | null | undefined): boolea
 
 function getR2ProxyImageSrc(src: string): string | null {
   if (src.startsWith("/api/r2-images/")) {
-    return src;
+    return src.includes("?") ? src : `${src}?wm=1`;
   }
 
   try {
@@ -52,7 +52,7 @@ function getR2ProxyImageSrc(src: string): string | null {
     return `/api/r2-images/${key
       .split("/")
       .map((segment) => encodeURIComponent(segment))
-      .join("/")}`;
+      .join("/")}?wm=1`;
   } catch {
     return null;
   }
