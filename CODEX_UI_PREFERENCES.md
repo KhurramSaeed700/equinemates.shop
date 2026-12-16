@@ -159,3 +159,4 @@ This is a retrospective summary from the conversation, not a commit-by-commit au
 
 - 2026-12-16 — Fixed square glyphs in production watermarks by embedding vector letter outlines. Watermarks must render without installed server fonts.
 - 2026-12-16 — Requested stable gallery image loading with visible progress and immediate in-place hover zoom once the selected image is ready.
+- 2026-12-16 — Watermarks should be subtle and stay out of the main product view; use one small, faint mark near the image edge.

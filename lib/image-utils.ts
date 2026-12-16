@@ -36,7 +36,7 @@ export function isMissingProductImageSrc(src: string | null | undefined): boolea
 function getR2ProxyImageSrc(src: string): string | null {
   if (src.startsWith("/api/r2-images/")) {
     const url = new URL(src, "https://equinemates.com");
-    url.searchParams.set("wm", "2");
+    url.searchParams.set("wm", "3");
     return url.pathname + url.search;
   }
 
@@ -54,7 +54,7 @@ function getR2ProxyImageSrc(src: string): string | null {
     return `/api/r2-images/${key
       .split("/")
       .map((segment) => encodeURIComponent(segment))
-      .join("/")}?wm=2`;
+      .join("/")}?wm=3`;
   } catch {
     return null;
   }
