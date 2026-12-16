@@ -1162,6 +1162,46 @@ a {
   pointer-events: none;
 }
 
+.preview-modal-listing-variations {
+  margin-block: 1rem;
+}
+
+.preview-modal-variation-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.preview-modal-variation-choice {
+  display: grid;
+  width: 6.25rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.preview-modal-variation-choice[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.preview-modal-variation-choice img {
+  width: 100%;
+  height: 6rem;
+  object-fit: contain;
+  background: #fff;
+}
+
+.preview-modal-variation-choice strong {
+  padding: 0.3rem 0.4rem;
+  font-size: 0.8rem;
+}
+
 .product-gallery-loading-spinner {
   width: 2.25rem;
   height: 2.25rem;

@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/components/providers/cart-provider";
 import { useCurrency } from "@/components/providers/currency-provider";
 import { useWishlist } from "@/components/providers/wishlist-provider";
+import { useCatalogProducts } from "@/components/hooks/useCatalogProducts";
 import { FormattedDescription } from "@/components/ui/formatted-description";
 import { ProductMedia } from "@/components/ui/product-media";
 import { getProductImageSrc } from "@/lib/image-utils";
@@ -20,7 +21,7 @@ interface ProductPreviewModalProps {
 }
 
 export function ProductPreviewModal({
-  product,
+  product: initialProduct,
   isOpen,
   onClose,
 }: ProductPreviewModalProps) {
@@ -29,6 +30,17 @@ export function ProductPreviewModal({
   const { addToCart } = useCart();
   const { has: hasInWishlist, toggle } = useWishlist();
   const { isSignedIn } = useUser();
+  const [selectedSlug, setSelectedSlug] = useState(initialProduct.slug);
+  const variations = initialProduct.listingVariations ?? [];
+  const { products: variationProducts, isLoading: variationsLoading } = useCatalogProducts({
+    slugs: variations.map((variation) => variation.slug),
+    enabled: isOpen && variations.length > 1,
+  });
+  const selectedVariation = variations.find((variation) => variation.slug === selectedSlug);
+  const resolvedProduct = selectedSlug === initialProduct.slug
+    ? initialProduct
+    : variationProducts.find((item) => item.slug === selectedSlug);
+  const product = resolvedProduct ?? { ...initialProduct, ...selectedVariation };
   const safeImages = useMemo(
     () =>
       product.images.length > 0
@@ -176,6 +188,31 @@ export function ProductPreviewModal({
               </p>
             </div>
 
+            {variations.length > 1 ? (
+              <div className="preview-modal-listing-variations">
+                <p className="preview-modal-variant-label">Style: {product.name}</p>
+                <div className="preview-modal-variation-list" aria-label="Choose a product variation">
+                  {variations.map((variation) => (
+                    <button
+                      aria-label={`${variation.name}, ${formatFromUsd(variation.basePriceUsd)}`}
+                      aria-pressed={variation.slug === selectedSlug}
+                      className="preview-modal-variation-choice"
+                      key={variation.id}
+                      onClick={() => {
+                        setSelectedSlug(variation.slug);
+                        setActiveImageIndex(0);
+                      }}
+                      title={variation.name}
+                      type="button"
+                    >
+                      <ProductMedia alt={variation.name} height={96} width={96} src={getProductImageSrc(variation.images[0])} />
+                      <strong>{formatFromUsd(variation.basePriceUsd)}</strong>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
             {product.variants.length > 0 ? (
               <div className="preview-modal-variants">
                 {product.variants.map((variant) => (
@@ -202,10 +239,11 @@ export function ProductPreviewModal({
                 <>
                 <button
                   className="btn-primary preview-modal-action-button"
+                  disabled={!resolvedProduct || product.stock <= 0}
                   onClick={() => addToCart(product, 1)}
                   type="button"
                 >
-                  Add to cart
+                  {!resolvedProduct ? (variationsLoading ? "Loading…" : "Unavailable") : product.stock <= 0 ? "Sold out" : "Add to cart"}
                 </button>
                 <button
                   className="btn-secondary preview-modal-action-button"
