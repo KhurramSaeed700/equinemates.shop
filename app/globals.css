@@ -1154,6 +1154,32 @@ a {
   pointer-events: none;
 }
 
+.product-gallery-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.product-gallery-loading-spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 3px solid rgb(20 28 24 / 20%);
+  border-top-color: #242e29;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 75%);
+  animation: product-gallery-loading-spin 0.75s linear infinite;
+}
+
+@keyframes product-gallery-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery-loading-spinner { animation: none; }
+}
+
 @media (hover: none), (pointer: coarse), (max-width: 980px) {
   .product-gallery-zoom-preview {
     display: none !important;

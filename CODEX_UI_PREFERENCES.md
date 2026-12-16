@@ -80,6 +80,7 @@ These notes summarize explicit feedback in this conversation. Earlier requests d
 - Product titles should be smaller and occupy a stable vertical area so switching variants does not move the price, options, or purchase controls.
 - Product photos should show the full product clearly. Image backgrounds should be pure white in both themes, with no dark letterboxing or silver surrounding area.
 - Hovering gallery thumbnails should select that image. Zoom should appear within the main product image area.
+- When a gallery image changes, keep the previous image visible while the next loads. Show a small loading indicator and enable in-place hover zoom as soon as the new image is ready.
 - Each product gallery should contain only that product's images. Different collar designs need separate listings. Match image, SKU, title, and description.
 - Search results need recognizable product photos and readable names, with tight spacing between rows.
 - Frequently bought together should show every item in a vertical list with larger photos, visible selection controls, total price, and a clear add-selected-items action.
@@ -157,3 +158,4 @@ This is a retrospective summary from the conversation, not a commit-by-commit au
 - 2026-12-15 — Requested image watermarks and controls to deter automated extraction. Use server-rendered Equinemates branding on delivered product images and preserve usable shopping/accessibility. Public content remains copyable.
 
 - 2026-12-16 — Fixed square glyphs in production watermarks by embedding vector letter outlines. Watermarks must render without installed server fonts.
+- 2026-12-16 — Requested stable gallery image loading with visible progress and immediate in-place hover zoom once the selected image is ready.

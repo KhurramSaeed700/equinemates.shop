@@ -40,6 +40,8 @@ export function ProductGallery({
     activeSelection.imageSetKey === imageSetKey ? activeSelection.index : 0;
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [isZooming, setIsZooming] = useState(false);
+  const [loadedImage, setLoadedImage] = useState<string | null>(null);
+  const [imageReady, setImageReady] = useState(false);
   const zoomStageRef = useRef<HTMLDivElement>(null);
   const galleryButtonRef = useRef<HTMLButtonElement>(null);
   const lightboxDialogRef = useRef<HTMLDivElement>(null);
@@ -124,8 +126,10 @@ export function ProductGallery({
       return;
     }
 
-    updateZoomPosition(event);
     setIsZooming(true);
+    if (imageReady && loadedImage === activeImage) {
+      updateZoomPosition(event);
+    }
   };
 
   const stopZoom = () => {
@@ -224,6 +228,30 @@ export function ProductGallery({
 
   const activeImage =
     safeImages[activeIndex] ?? safeImages[0] ?? "/place holder/1.webp";
+  const imagePending = loadedImage !== activeImage || !imageReady;
+
+  useEffect(() => {
+    if (loadedImage === activeImage) return;
+    let cancelled = false;
+    const nextImage = new window.Image();
+    nextImage.src = activeImage;
+    const reveal = () => {
+      if (cancelled) return;
+      setLoadedImage(activeImage);
+      setImageReady(true);
+    };
+    if (nextImage.complete && nextImage.naturalWidth > 0) {
+      reveal();
+    } else {
+      nextImage.onload = reveal;
+      nextImage.onerror = reveal;
+    }
+    return () => {
+      cancelled = true;
+      nextImage.onload = null;
+      nextImage.onerror = null;
+    };
+  }, [activeImage, loadedImage]);
 
   return (
     <div className="product-gallery-component">
@@ -245,12 +273,18 @@ export function ProductGallery({
           >
             <ProductMedia
               alt={displayName}
-              src={activeImage}
+              src={loadedImage ?? activeImage}
               width={640}
               height={420}
               className="product-gallery-main"
+              onLoad={() => setImageReady(true)}
             />
-            {isZooming ? (
+            {imagePending ? (
+              <span aria-label="Image loading" className="product-gallery-loading" role="status">
+                <span className="product-gallery-loading-spinner" />
+              </span>
+            ) : null}
+            {isZooming && !imagePending ? (
               <span
                 aria-hidden="true"
                 className="product-gallery-zoom-preview"

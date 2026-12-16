@@ -7,6 +7,7 @@ type ProductMediaProps = {
   alt: string;
   className?: string;
   height: number;
+  onLoad?: () => void;
   priority?: boolean;
   sizes?: string;
   src: string;
@@ -18,6 +19,7 @@ export function ProductMedia({
   alt,
   className,
   height,
+  onLoad,
   priority = false,
   sizes,
   src,
@@ -57,6 +59,7 @@ export function ProductMedia({
         decoding="async"
         height={height}
         loading={priority ? "eager" : "lazy"}
+        onLoad={onLoad}
         sizes={sizes}
         src={src}
         style={style}
@@ -70,6 +73,7 @@ export function ProductMedia({
       alt={alt}
       className={className}
       height={height}
+      onLoad={onLoad}
       priority={priority}
       sizes={sizes}
       src={src}
