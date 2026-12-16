@@ -11,3 +11,5 @@ For distributed bot enforcement, configure the hosting firewall with rate limits
 No global right-click, keyboard, or text-selection blocking is used. Standard navigation and accessibility remain available.
 
 Headers in next.config.ts add MIME sniffing protection, restrict framing to the same origin, and limit referrer disclosure. No broad Content Security Policy is added because Clerk, Shopify, and external integrations need a separately verified policy.
+
+Watermark lettering uses precomputed vector outlines to avoid missing server fonts. The DejaVu license is retained in docs/licenses/DejaVu.txt. Current image cache version is wm=2.
