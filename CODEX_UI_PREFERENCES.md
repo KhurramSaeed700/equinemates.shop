@@ -161,3 +161,6 @@ This is a retrospective summary from the conversation, not a commit-by-commit au
 - 2026-12-16 — Requested stable gallery image loading with visible progress and immediate in-place hover zoom once the selected image is ready.
 - 2026-12-16 — Watermarks should be subtle and stay out of the main product view; use one small, faint mark near the image edge.
 - 2026-12-16 — Quick preview should show selectable listing variations with photos and prices; selection updates the preview and cart target.
+- 2026-12-18 — Requested real Shop authentication and returning-customer recognition. Removed the inactive local Shop preview button; actual integration remains pending Shop OAuth app credentials and provider configuration. See docs/SHOP_AUTHENTICATION.md.
+
+- 2026-12-18 — Admin rail expansion on hover or keyboard focus must reserve layout space so menu labels never overlap the search or product form. Collapsed items must fit inside the rail.

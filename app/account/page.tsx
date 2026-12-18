@@ -56,21 +56,6 @@ export default function AccountPage() {
             <div className="account-auth-form-column">
               <h1 className="visually-hidden">Sign in to Equinemates</h1>
               <div className="clerk-signin-frame">
-                {process.env.NODE_ENV === "development" &&
-                  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.startsWith("pk_test_") && (
-                  <div className="account-shop-preview">
-                    <button
-                      aria-disabled="true"
-                      aria-label="Sign in with Shop (local style preview)"
-                      className="cl-socialButtonsBlockButton cl-socialButtonsBlockButton__custom_shop"
-                      type="button"
-                    >
-                      <span className="cl-socialButtonsBlockButtonText">
-                        Sign in with Shop
-                      </span>
-                    </button>
-                  </div>
-                )}
                 <SignIn
                   appearance={{
                     elements: {
